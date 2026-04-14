@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MedPulse</title>
+    
+    <!-- PWA Meta tags -->
+    <meta name="theme-color" content="#FAF7F2">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192x192.png">
+
+    <!-- Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons: Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app-container">
+        
+        <!-- Dashboard View -->
+        <main id="dashboard-view" class="view active">
+            <header class="view-header dashboard-header">
+                <div class="user-info">
+                    <h1>Hello, Sarah</h1>
+                    <p>You have <span id="dashboard-meds-left">0</span> medicines left for today</p>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="btn-notifications"><i class="ph ph-bell"></i></button>
+                    <img src="https://i.pravatar.cc/150?img=32" alt="Profile" class="header-avatar" id="header-avatar-btn">
+                </div>
+            </header>
+
+            <section class="horizontal-calendar" id="calendar-scroller">
+                <!-- Days populated by JS -->
+            </section>
+
+            <section class="adherence-card">
+                <div class="adherence-header">
+                    <div>
+                        <h3>Daily Adherence</h3>
+                        <p>You're doing great!</p>
+                    </div>
+                    <div class="adherence-percent" id="daily-adherence-pct">0%</div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="daily-adherence-bar" style="width: 0%"></div>
+                </div>
+                <div class="adherence-stats">
+                    <div class="stat"><h4 id="stat-taken">0</h4><p>Taken</p></div>
+                    <div class="stat"><h4 id="stat-missed">0</h4><p>Missed</p></div>
+                    <div class="stat"><h4 id="stat-left">0</h4><p>Left</p></div>
+                </div>
+            </section>
+
+            <section class="schedule-section">
+                <div class="section-title-row">
+                    <h2>Today's Schedule</h2>
+                    <a href="#" class="see-all-link">See All</a>
+                </div>
+                <div class="schedule-list" id="dashboard-schedule-list">
+                    <!-- Schedule items populated by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Library View -->
+        <main id="library-view" class="view">
+            <header class="view-header">
+                <h1>Medication Library</h1>
+                <button class="icon-btn search-btn"><i class="ph ph-magnifying-glass"></i></button>
+            </header>
+
+            <div class="tabs-row">
+                <button class="tab-btn active">All</button>
+                <button class="tab-btn">Pills</button>
+                <button class="tab-btn">Syrup</button>
+                <button class="tab-btn">Injections</button>
+            </div>
+
+            <section class="refill-reminder-banner">
+                <div class="banner-content">
+                    <h3>Refill Reminder</h3>
+                    <p>2 medications are running low on stock. Consider visiting the pharmacy soon.</p>
+                    <button class="action-btn">View Low Stock</button>
+                </div>
+                <div class="banner-icon"><i class="ph-fill ph-package"></i></div>
+            </section>
+
+            <section class="library-section">
+                <div class="section-title-row">
+                    <h2>Your Medications</h2>
+                    <span class="sort-text">Sort by Name</span>
+                </div>
+                <div class="library-list" id="library-meds-list">
+                    <!-- Library items populated by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- History View -->
+        <main id="history-view" class="view">
+            <header class="view-header">
+                <div>
+                    <h1>Dose History</h1>
+                    <p>Your journey to wellness</p>
+                </div>
+                <button class="icon-btn"><i class="ph ph-calendar-blank"></i></button>
+            </header>
+
+            <section class="weekly-adherence-card">
+                <div class="adherence-header">
+                    <h3>Weekly Adherence</h3>
+                    <span class="adherence-success">94% Completed</span>
+                </div>
+                <div class="chart-container">
+                    <!-- Simple SVG line chart mock -->
+                    <svg viewBox="0 0 300 100" class="line-chart">
+                        <path d="M 0 80 Q 50 60 100 80 T 200 20 T 300 40" fill="none" stroke="var(--primary)" stroke-width="3"/>
+                        <path d="M 0 80 Q 50 60 100 80 T 200 20 T 300 40 L 300 100 L 0 100 Z" fill="url(#gradient)" stroke="none"/>
+                        <!-- Adding gradient -->
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="var(--primary)" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="chart-labels">
+                        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="tabs-row filter-tabs">
+                <button class="tab-btn active">All Logs</button>
+                <button class="tab-btn">Taken</button>
+                <button class="tab-btn">Missed</button>
+                <button class="tab-btn">Snoozed</button>
+            </div>
+
+            <section class="history-list" id="history-logs-list">
+                <!-- Grouped logs populated by JS -->
+            </section>
+        </main>
+
+        <!-- Profile View -->
+        <main id="profile-view" class="view">
+            <header class="view-header profile-header">
+                <button class="icon-btn"><i class="ph ph-arrow-left"></i></button>
+                <h1>Profile</h1>
+                <button class="icon-btn"><i class="ph ph-pencil-simple"></i></button>
+            </header>
+
+            <section class="profile-info">
+                <div class="avatar-container">
+                    <img src="https://i.pravatar.cc/150?img=32" alt="Profile avatar">
+                    <div class="status-dot"></div>
+                </div>
+                <h2>Sarah Jenkins</h2>
+                <p>Member since June 2023</p>
+            </section>
+
+            <section class="profile-stats-card">
+                <div class="stat-col">
+                    <h3>98%</h3>
+                    <p>Adherence</p>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-col">
+                    <h3>12</h3>
+                    <p>Active Meds</p>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-col">
+                    <h3>420</h3>
+                    <p>Streak</p>
+                </div>
+            </section>
+
+            <section class="settings-section">
+                <h2>Reminders & Sounds</h2>
+                
+                <div class="setting-item">
+                    <div class="setting-icon bg-sage"><i class="ph-fill ph-bell"></i></div>
+                    <div class="setting-details">
+                        <h4>Push Notifications</h4>
+                        <p>Alerts for upcoming dosages</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-push">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-icon bg-rose"><i class="ph-fill ph-speaker-high"></i></div>
+                    <div class="setting-details">
+                        <h4>Sound Alerts</h4>
+                        <p>Play a gentle chime</p>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-sound" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item mt-4 shadow-sm" style="background:#fff; border-radius:24px; padding: 20px; cursor:pointer;" id="btn-test-notification">
+                    <div class="setting-icon bg-sage"><i class="ph-fill ph-paper-plane-tilt"></i></div>
+                    <div class="setting-details">
+                        <h4>Test Simulated Notification</h4>
+                        <p>Verify cross-device mock</p>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- Add Medication Modal (Full screen overlay) -->
+        <div id="add-med-modal" class="modal">
+            <div class="modal-content">
+                <header class="modal-header">
+                    <button class="icon-btn close-modal"><i class="ph ph-x"></i></button>
+                    <h2>Add Medication</h2>
+                    <div></div> <!-- Placeholder for flex spacing -->
+                </header>
+                
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>Medicine Name</label>
+                        <div class="input-with-icon">
+                            <i class="ph-fill ph-pill"></i>
+                            <input type="text" id="med-name" placeholder="Paracetamol">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label>Dosage</label>
+                            <input type="number" id="med-dosage" placeholder="100">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label>Unit</label>
+                            <select id="med-unit">
+                                <option value="mg">mg</option>
+                                <option value="ml">ml</option>
+                                <option value="pills">pills</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Frequency</label>
+                        <div class="pills-row" id="med-freq-pills">
+                            <button class="pill-btn active" data-val="Daily">Daily</button>
+                            <button class="pill-btn" data-val="Weekly">Weekly</button>
+                            <button class="pill-btn" data-val="As needed">As needed</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reminder Time</label>
+                        <div class="time-picker-row">
+                            <div class="time-icon-wrapper"><i class="ph ph-clock"></i></div>
+                            <input type="time" id="med-time" value="08:30">
+                            <button class="icon-btn"><i class="ph ph-calendar-plus"></i></button>
+                        </div>
+                        <button class="outline-btn mt-2"><i class="ph ph-plus-circle"></i> Add another time</button>
+                    </div>
+
+                    <div class="form-group refill-group">
+                        <div class="refill-icon-wrapper"><i class="ph-fill ph-package"></i></div>
+                        <div class="refill-details">
+                            <h4>Refill Reminder</h4>
+                            <p>Notify me when 5 pills are left</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="med-refill-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Additional standard fields for stock -->
+                    <div class="form-group" id="stock-group">
+                        <label>Current Stock Quantity</label>
+                        <input type="number" id="med-stock" placeholder="30" value="30">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="primary-btn" id="btn-save-med"><i class="ph-fill ph-check-circle"></i> Save Medication</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- App UI Notification (In-App popup) -->
+        <div id="in-app-notification" class="in-app-notification">
+            <div class="notif-icon"><i class="ph-fill ph-pill"></i></div>
+            <div class="notif-content">
+                <h4 id="notif-title">Time for Paracetamol</h4>
+                <p id="notif-desc">100mg - Daily</p>
+            </div>
+            <div class="notif-actions">
+                <button class="notif-btn take-btn" id="btn-notif-take">Take</button>
+                <button class="notif-btn snooze-btn" id="btn-notif-snooze">Snooze</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="dashboard-view">
+                <i class="ph-fill ph-squares-four"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-item" data-target="library-view">
+                <i class="ph-fill ph-first-aid"></i>
+                <span>Library</span>
+            </button>
+            
+            <div class="fab-container">
+                <button class="fab-btn" id="btn-add-med">
+                    <i class="ph ph-plus"></i>
+                </button>
+            </div>
+            
+            <button class="nav-item" data-target="history-view">
+                <i class="ph-fill ph-clock-counter-clockwise"></i>
+                <span>History</span>
+            </button>
+            <button class="nav-item" data-target="profile-view">
+                <i class="ph-fill ph-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+        <div class="nav-spacer"></div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
